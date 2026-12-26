@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-blush-50: #fff7f5;
+  --color-blush-100: #fdebe7;
+  --color-blush-200: #f9d5ce;
+  --color-rose-500: #d94b6a;
+  --color-rose-600: #bf3958;
+  --color-rose-700: #9f2d48;
+  --color-ink: #3d2429;
+  --color-ink-muted: #765159;
+  --color-gold-400: #e8a84a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-blush-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 10%, rgba(252, 217, 211, 0.55), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 88% 20%, rgba(255, 229, 217, 0.55), transparent 58%),
+      radial-gradient(ellipse 80% 60% at 50% 95%, rgba(249, 213, 206, 0.4), transparent 65%);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
+}
+
+@keyframes floatDrift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-18px) translateX(6px) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.12);
+  }
+  32% {
+    transform: scale(0.98);
+  }
+  46% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes earWiggleLeft {
+  0%, 82%, 100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-7deg);
+  }
+  94% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes earWiggleRight {
+  0%, 80%, 100% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(7deg);
+  }
+  92% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes bearBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes tearDrop {
+  0% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  85% {
+    transform: translateY(15px) scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(20px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes blushPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes happyJump {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  30% {
+    transform: translateY(2px) scale(1.04, 0.95);
+  }
+  55% {
+    transform: translateY(-14px) scale(0.96, 1.05);
+  }
+  80% {
+    transform: translateY(0px) scale(1.03, 0.97);
+  }
+}
+
+@keyframes squishTap {
+  0% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(1.09, 0.9);
+  }
+  65% {
+    transform: scale(0.95, 1.06);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes wavePaw {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes burstUp {
+  0% {
+    transform: translate(-50%, 0) scale(0.45) rotate(0deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, -190px)) scale(var(--s, 1.15)) rotate(var(--rot, 18deg));
+    opacity: 0;
+  }
+}
+
+@keyframes infinityTrace {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -280;
+  }
+}
+
+@keyframes softFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.15) rotate(18deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes hugGlow {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes hugSway {
+  0%, 100% {
+    transform: rotate(-1.8deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.8deg) translateY(-3px);
+  }
+}
+
+@keyframes hugSlideInLeft {
+  0% {
+    transform: translateX(-26px) scale(0.95);
+    opacity: 0.65;
+  }
+  65% {
+    transform: translateX(4px) scale(1.04, 0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hugSlideInRight {
+  0% {
+    transform: translateX(28px) scale(0.95);
+    opacity: 0.65;
+  }
+  65% {
+    transform: translateX(-4px) scale(1.04, 0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hugArmPat {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes tinyFloatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.75);
+  }
+  30% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-float-drift {
+  animation: floatDrift 6.5s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  animation: heartBeat 2.2s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.animate-ear-left {
+  animation: earWiggleLeft 5.2s ease-in-out infinite;
+  transform-origin: 78% 82%;
+  transform-box: fill-box;
+}
+
+.animate-ear-right {
+  animation: earWiggleRight 5.6s ease-in-out infinite;
+  transform-origin: 22% 82%;
+  transform-box: fill-box;
+}
+
+.animate-bear-blink {
+  animation: bearBlink 4.6s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.animate-tear {
+  animation: tearDrop 2.4s ease-in infinite;
+}
+
+.animate-tear-delay {
+  animation: tearDrop 2.4s ease-in 1.2s infinite;
+}
+
+.animate-blush {
+  animation: blushPulse 2.8s ease-in-out infinite;
+}
+
+.animate-happy-jump {
+  animation: happyJump 1.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-squish-tap {
+  animation: squishTap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-wave-paw {
+  animation: wavePaw 0.75s ease-in-out infinite;
+  transform-origin: 20% 80%;
+  transform-box: fill-box;
+}
+
+.animate-burst-up {
+  animation: burstUp var(--dur, 1.3s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-infinity-trace {
+  stroke-dasharray: 90 190;
+  animation: infinityTrace 3.8s linear infinite;
+}
+
+.animate-soft-fade-up {
+  animation: softFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sparkle {
+  animation: sparkleTwinkle 2.1s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.animate-hug-glow {
+  animation: hugGlow 2s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.animate-hug-sway {
+  animation: hugSway 1.9s ease-in-out infinite;
+  transform-origin: 50% 88%;
+}
+
+.animate-hug-left {
+  animation: hugSlideInLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hug-right {
+  animation: hugSlideInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hug-pat {
+  animation: hugArmPat 0.9s ease-in-out infinite;
+  transform-origin: 20% 50%;
+  transform-box: fill-box;
+}
+
+.animate-bubble-pop {
+  animation: bubblePop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-tiny-heart-1 {
+  animation: tinyFloatHeart 2s ease-out infinite;
+}
+
+.animate-tiny-heart-2 {
+  animation: tinyFloatHeart 2.2s ease-out 0.65s infinite;
+}
+
+.animate-tiny-heart-3 {
+  animation: tinyFloatHeart 1.9s ease-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-drift,
+  .animate-heartbeat,
+  .animate-ear-left,
+  .animate-ear-right,
+  .animate-bear-blink,
+  .animate-tear,
+  .animate-tear-delay,
+  .animate-blush,
+  .animate-happy-jump,
+  .animate-squish-tap,
+  .animate-wave-paw,
+  .animate-burst-up,
+  .animate-infinity-trace,
+  .animate-soft-fade-up,
+  .animate-sparkle,
+  .animate-hug-glow,
+  .animate-hug-sway,
+  .animate-hug-left,
+  .animate-hug-right,
+  .animate-hug-pat,
+  .animate-bubble-pop,
+  .animate-tiny-heart-1,
+  .animate-tiny-heart-2,
+  .animate-tiny-heart-3 {
+    animation: none !important;
+  }
+}
